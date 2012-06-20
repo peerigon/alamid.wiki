@@ -1,5 +1,5 @@
 ## Service format
-All services have to be classed compiled with nodeclass.
+All services have to be classe compiled with nodeclass.
 The class has to be exposed with ```module.exports = myServiceClass;```
 
 **Naming**
