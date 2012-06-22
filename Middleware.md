@@ -1,6 +1,12 @@
 You can define middleware for **services** and **validators**. 
 
-## Middleware-Definition
+## Middleware-Location
+- where and how do they have to be defined? 
+- filepath
+- what should be exposed. 
+- **TBD**
+
+## Middleware-Format
 
 ### Basic Routes and middleware
 You can define routes for any method and path. Subpaths will be extended with the middlewares of the parent path. 
