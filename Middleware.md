@@ -22,7 +22,7 @@ You can define routes for any method and path. Subpaths will be extended with th
         };
 ```
 ### Wildcard-Methods
-You can defined wildcard method with __*__ which means the given functions apply for ***create/read/updated/delete***.  
+You can define wildcard methods with __*__ which means the given functions apply for ***create/read/updated/delete***.  
 
 ```javascript
         var mwDef =  {
