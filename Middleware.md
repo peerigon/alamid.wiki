@@ -33,7 +33,7 @@ You can defined wildcard method with __*__ which means the given functions apply
 ```
 
 ### Wildcards-paths 
-You can defined methods for the wildcard path. This way you could apply the **readGlobal** function for all ***read-Requests*** on all paths. Wildcards for paths can be set with __*__ __/*__ or simply __/__
+You can defined methods for the wildcard path. This way you could apply the **readGlobal** function for all ***read-Requests*** on all paths. Wildcards for paths can be set with  __/*__ or simply __/__
 
 ```javascript
         var mwDef =  {
