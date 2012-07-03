@@ -1,7 +1,23 @@
 Welcome to the alamid wiki!
 
+## Basics
 - [[Configuration Handling]]
-- [[Server-Side-Routing]]
-- [[Middleware]]
-- [[Defining Services]]
 - [[Logging]]
+
+## Routing
+- [[Server-Side-Routing]]
+
+## Server
+- [[Request]]
+- [[Response]] 
+- [[Middleware]]
+
+### Services 
+- [[Defining Services]]
+
+### Validators
+- [[Valdidators]]
+
+### Transports
+- [[HTTP]]
+- [[Websockets]]
