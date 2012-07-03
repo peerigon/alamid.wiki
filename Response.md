@@ -16,7 +16,8 @@ To leverage HTTP-status-codes as well, we derive the status-code automatically f
 But you can always set custom HTTP-status-codes for your response if you want to overwrite the automatically derived status-codes with ```response.setStatusCode(418);```  
 
 ### Examples
-```
+**Error with request**
+```javascript
 var response = new Response();
     
 response.setStatus("error");
@@ -31,7 +32,7 @@ response.setErrorMessage("A title is required");
 ```
 
 **Failed request**
-```
+```javascript
 var response = new Response();
     
 response.setStatus("fail");
@@ -44,7 +45,7 @@ response.setStatus("fail");
 ```
 
 **Successful request**
-```
+```javascript
 var response = new Response();
 
 response.setStatus("success");
@@ -60,7 +61,7 @@ response.setData({ "da" : "ta"});
 
 **Request with custom statusCode**
 
-```
+```javascript
 var response = new Response();
     
 response.setStatus("error");
@@ -74,9 +75,10 @@ response.setStatusCode(418);
 }
 
 //HTTP-Code 418 - I'm a teapot
+```
 
 ## Attributes
- ```
+ ```javascript
     "__statusCode" : null,
     "__headers" : {},
     "__data" : "",
