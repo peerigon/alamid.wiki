@@ -1,4 +1,4 @@
-The alamid-Response Object is used for service and validator-requests. The response will be converted back to the a valid transport-object i.e. http or websockets. 
+The alamid-Response Object is used for service and validator-requests. The response will be converted back to  a valid transport-object (http or websockets. 
 
 ## Response-Format 
 We use the [jSend-Specification](http://labs.omniti.com/labs/jsend) for our JSON-response. You can set your response with the following methods: 
@@ -16,11 +16,11 @@ To leverage HTTP-status-codes as well, we derive the status-code automatically f
 But you can always set custom HTTP-status-codes for your response if you want to overwrite the automatically derived status-codes with ```response.setStatusCode(418);```  
 
 ### Examples
-** Error with request **
 ```
-var request = new Request();
-    request.setStatus("error");
-    request.setErrorMessage("A title is required");
+var response = new Response();
+    
+response.setStatus("error");
+response.setErrorMessage("A title is required");
 
 //returns this json-response
 {
@@ -30,10 +30,11 @@ var request = new Request();
 //derived Status-Code: 500 Internal Server Error
 ```
 
-** Failed request **
+**Failed request**
 ```
-var request = new Request();
-    request.setStatus("fail");
+var response = new Response();
+    
+response.setStatus("fail");
 
 //returns this json-response
 {
@@ -42,11 +43,12 @@ var request = new Request();
 //derived Status-Code: 500 Internal Server Error
 ```
 
-** Successful request **
+**Successful request**
 ```
-var request = new Request();
-    request.setStatus("success");
-    request.setData({ "da" : "ta"});
+var response = new Response();
+
+response.setStatus("success");
+response.setData({ "da" : "ta"});
 
 //returns this json-response
 {
@@ -55,6 +57,23 @@ var request = new Request();
 }
 //derived Status-Code: 200 OK
 ```
+
+**Request with custom statusCode**
+
+```
+var response = new Response();
+    
+response.setStatus("error");
+//would automatically derive statusCode 500 
+
+//overwrite statusCode
+response.setStatusCode(418);
+
+{
+    "status" : "error",
+}
+
+//HTTP-Code 418 - I'm a teapot
 
 ## Attributes
  ```
@@ -66,12 +85,14 @@ var request = new Request();
 ```
 
 ## Methods
+### Basic HTTP-methods
 - setHeader
 - setStatusCode 
+
+### JSend-Methods 
 - setStatus (error/fail/success)
 - setData 
 - setErrorMessage 
-
 
 
 
