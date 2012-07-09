@@ -2,9 +2,26 @@
 All services have to be classe compiled with nodeclass.
 The class has to be exposed with ```module.exports = myServiceClass;```
 
-**Naming**
+### Naming ###
 - Server: myService.server.class.js
 - Client: myService.client.class.js
+
+### Function-call signature 
+#### create, update, delete, read
+> ```update(modelInstance, req, res, callback)```
+
+#### readCollection
+
+```readCollection(modelClass, req, res, callback)```
+
+### Callback signature 
+
+```callback({ "status" : "success", "errorMessage" : "myError"), "data" : { "name" : "pumuckl" }})```
+
+- **status** : success/fail/error (optional)
+- **errorMessage** : String (optional)
+- **data** : Object (optional)
+
 
 ### ServiceA.server.class.js
 ```javascript
@@ -15,19 +32,33 @@ var Class = require("nodeclass").Class;
 var ServiceA = new Class({
 
     "init" : function () {
-        //nothing to do here
     },
-    "create" : function(model, callback) {
+    "create" : function(model, req, res, callback) {
         callback();
     },
-    "read" : function(model, callback) {
-        callback(200, model.getData());
+    "read" : function(model, req, res, callback) {
+        //example: read your data from database
+        db.getDataByID("ServiceA", model.get("id"), function(dataFromDb) {
+            callback({ "status" : "success", "data" : dataFromDb });
+        });
     },
-    "update" : function(model, callback) {
-        callback();
+    "readCollection" : function(model, req, res, callback) {
+        //example: read a full collection based on query-data
+        db.getDataByQuery("ServiceA", model.get(), function(status, dataFromDb) {
+            callback({ "status" : status, "data" : dataFromDb });
+        });
     },
-    "delete" : function(model, callback) {
-        callback();
+    "update" : function(model, req, res, callback) {
+        //example: update your data from database
+        db.updateData("ServiceA", model.get(), function(status) {
+            callback({ "status" : status);
+        });
+    },
+    "delete" : function(model, req, res, callback) {
+        //example: delete your data from database
+        db.deleteData("ServiceA", model.get("id"), function(status) {
+            callback({ "status" : status);
+        });
     }
 });
 
