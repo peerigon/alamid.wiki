@@ -1,6 +1,14 @@
 ## Service format
-All services have to be classe compiled with nodeclass.
-The class has to be exposed with ```module.exports = myServiceClass;```
+Services have to be modules, exposing a single object with methods for each service-type you want to support.
+We encourage you to use nodeclass-classes, but you could also expose simple objects.  
+
+- create
+- read
+- readCollection
+- update
+- delete
+
+The module has to be exposed with ```module.exports = myServiceClass;```
 
 ### Naming ###
 - Server: myService.server.class.js
@@ -8,19 +16,46 @@ The class has to be exposed with ```module.exports = myServiceClass;```
 
 ### Function-call signature 
 #### create, update, delete, read
-> ```update(modelInstance, req, res, callback)```
+``` 
+create(modelInstance, req, res, callback)
+update(modelInstance, req, res, callback)
+delete(modelInstance, req, res, callback)
+read(modelInstance, req, res, callback)
+```
 
 #### readCollection
-
-```readCollection(modelClass, req, res, callback)```
+```
+readCollection(modelClass, req, res, callback)
+```
 
 ### Callback signature 
 
-```callback({ "status" : "success", "errorMessage" : "myError"), "data" : { "name" : "pumuckl" }})```
+```
+callback({ "status" : "success", "errorMessage" : "myError"), "data" : { "name" : "pumuckl" }})
+```
 
 - **status** : success/fail/error (optional)
 - **errorMessage** : String (optional)
 - **data** : Object (optional)
+
+You could also call the callback without passing arguments and alamid will handle the assignment for you.
+But in order to get this working, you will have to set some fields via the passed **response** object.
+
+```javascript
+function read(model, req, res, callback) {
+
+   readModelFromDb(model.get("id"), function(status, dbModelData) {
+       res.setStatus(status);
+       //update passed model
+       model.set(dbModelData.get());
+       //or simply
+       res.setData(dbModelData);
+       //optional custom http-status-code
+       res.setStatusCode(418);
+       callback();
+   });
+}
+```
 
 
 ### ServiceA.server.class.js
