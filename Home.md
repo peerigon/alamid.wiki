@@ -11,6 +11,7 @@ Welcome to the alamid wiki!
 - [[Request]]
 - [[Response]] 
 - [[Middleware]]
+- [[Sessions]]
 
 ### Services 
 - [[Defining Services]]
