@@ -1,9 +1,8 @@
 You can define middleware for **services** and **validators**. 
 Middleware should be used to validate stuff an aggregate raw-data and/or instantiate models.
 Services won't have access to session-related data, so all session-handling should be done in middleware. 
-
-Middleware can also be used to instantiate a **Model** for the request to be passed on to the service. 
-If a middleware defined a model, the automatic model-loading will be skipped and the model will be passed directly. 
+ 
+If a middleware defined a **Model**, the automatic model-loading will be skipped and the model will be passed directly. 
 
 Possible use-cases: 
 - end request if data is not valid
@@ -63,6 +62,7 @@ function loadCustomModel(aReq, aRes, next) {
     aReq.setModel(user);
     next();
 }
+```
 
 ## Middleware-Format
 ### Basic Routes 
