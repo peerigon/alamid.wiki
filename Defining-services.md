@@ -8,6 +8,8 @@ We encourage you to use nodeclass-classes, but you could also expose simple obje
 - update
 - delete
 
+Services have no access to the originated request. If you want to use sessions, manipulate rawData or pass your own model/modelInstance to the service you should make use of [[Middleware]]. 
+
 The module has to be exposed with ```module.exports = myServiceClass;```
 
 ### Naming ###
@@ -17,19 +19,18 @@ The module has to be exposed with ```module.exports = myServiceClass;```
 ### Function-call signature 
 #### create, update, delete, read
 ``` 
-create(modelInstance, req, res, callback)
-update(modelInstance, req, res, callback)
-delete(modelInstance, req, res, callback)
-read(modelInstance, req, res, callback)
+create(modelInstance, callback)
+update(modelInstance, callback)
+delete(modelInstance, callback)
+read(modelInstance, callback)
 ```
 
 #### readCollection
 ```
-readCollection(modelClass, req, res, callback)
+readCollection(modelClass, callback)
 ```
 
 ### Callback signature 
-
 ```
 callback({ "status" : "success", "errorMessage" : "myError"), "data" : { "name" : "pumuckl" }})
 ```
@@ -38,25 +39,13 @@ callback({ "status" : "success", "errorMessage" : "myError"), "data" : { "name" 
 - **errorMessage** : String (optional)
 - **data** : Object (optional)
 
-You could also call the callback without passing arguments and alamid will handle the assignment for you.
-But in order to get this working, you will have to set some fields via the passed **response** object.
-
 ```javascript
-function read(model, req, res, callback) {
-
+function read(model, callback) {
    readModelFromDb(model.get("id"), function(status, dbModelData) {
-       res.setStatus(status);
-       //update passed model
-       model.set(dbModelData.get());
-       //or simply
-       res.setData(dbModelData);
-       //optional custom http-status-code
-       res.setStatusCode(418);
-       callback();
+       callback({ status : status, data : dbModelData });
    });
 }
 ```
-
 
 ### ServiceA.server.class.js
 ```javascript
@@ -68,22 +57,22 @@ var ServiceA = new Class({
 
     "init" : function () {
     },
-    "create" : function(model, req, res, callback) {
+    "create" : function(model, callback) {
         callback();
     },
-    "read" : function(model, req, res, callback) {
+    "read" : function(model, callback) {
         //example: read your data from database
         db.getDataByID("ServiceA", model.get("id"), function(dataFromDb) {
             callback({ "status" : "success", "data" : dataFromDb });
         });
     },
-    "readCollection" : function(model, req, res, callback) {
+    "readCollection" : function(model, callback) {
         //example: read a full collection based on query-data
         db.getDataByQuery("ServiceA", model.get(), function(status, dataFromDb) {
             callback({ "status" : status, "data" : dataFromDb });
         });
     },
-    "update" : function(model, req, res, callback) {
+    "update" : function(model, callback) {
         //example: update your data from database
         db.updateData("ServiceA", model.get(), function(status) {
             callback({ "status" : status);
@@ -102,5 +91,4 @@ module.exports = ServiceA;
 
 ## Folder Structure
 All services have their own folder and are located under **/services/**
-
 i.e. the server-service *ServiceA* has to be located at **/services/ServiceA/ServiceA.server.class.js** 
