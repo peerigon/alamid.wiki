@@ -1,4 +1,4 @@
-Validators are part of the schema and you can defined different schemas for shared/client/server. 
+Validators are part of the schema and you can define different schemas for shared/client/server. 
 
 ```javascript
 "use strict";
