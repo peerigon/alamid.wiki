@@ -13,12 +13,15 @@ Welcome to the alamid wiki!
 - [[Middleware]]
 - [[Sessions]]
 
-### Services 
-- [[Defining Services]]
-
-### Validators
-- [[Valdidators]]
-
 ### Transports
 - [[HTTP]]
 - [[Websockets]]
+
+### Models 
+- [[Schema-Definition]]
+
+#### Services 
+- [[Defining Services]]
+
+#### Validators
+- [[Valdidators]]
