@@ -17,11 +17,11 @@ Welcome to the alamid wiki!
 - [[HTTP]]
 - [[Websockets]]
 
-### Models 
+## Models 
 - [[Schema-Definition]]
 
-#### Services 
+### Services 
 - [[Defining Services]]
 
-#### Validators
+### Validators
 - [[Valdidators]]
