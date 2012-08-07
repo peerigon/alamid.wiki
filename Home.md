@@ -25,3 +25,6 @@ Welcome to the alamid wiki!
 
 ### Validators
 - [[Valdidators]]
+
+## For developers
+- [[Interface conventions]]
