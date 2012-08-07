@@ -321,6 +321,8 @@ var a,
     }
 ```
 
+- Utilize [underscore](http://documentcloud.github.com/underscore/) for loops where applicable 
+
 ## Errors
 - Throwing errors is reserved for situations where the execution can't be continued. Don't use errors for non-error situations that can easily be solved.
 
