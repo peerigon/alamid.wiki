@@ -27,4 +27,5 @@ Welcome to the alamid wiki!
 - [[Valdidators]]
 
 ## For developers
+- [[Coding-Rules]]
 - [[Interface conventions]]
