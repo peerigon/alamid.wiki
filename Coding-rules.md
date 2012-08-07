@@ -107,7 +107,7 @@ var ExampleClass = new Class({
 * Try to be short **and** expressive. Names should not exceed 30 characters
 
 ## Comments
-* We use annotation according to the [Google Closure Compiler](https://developers.google.com/closure/compiler/docs/js-for-compiler)
+* We use annotations according to the [Google Closure Compiler](https://developers.google.com/closure/compiler/docs/js-for-compiler)
 * At least we comment all parameters and returns with their types, so that we have good support by our IDEs
 * Every public property has to be commented providing a name and type
 * We also define the type of all member variables of a class
