@@ -356,7 +356,7 @@ Here are some interesting articles about JavaScript-performance
 
 * [TraceMonkey Overview](http://hacks.mozilla.org/2009/07/tracemonkey-overview/)
 * [Performance myth: Caching length](http://jsperf.com/for-loop-with-cached-length)
-* [Performance test: Caching scope vars](http://jsperf.com/caching-scope-vars/2)
+* [Performance test: Caching scope vars](http://jsperf.com/caching-scope-vars/3)
 * [IBM about avoiding memory leaks in the DOM](http://www.ibm.com/developerworks/web/library/wa-memleak/)
 * [Microsoft about memory leaks (anti-)patterns](http://msdn.microsoft.com/en-us/library/bb250448%28v=vs.85%29.aspx)
 * [Mozilla about problems with garbage cleaning in Firefox](https://developer.mozilla.org/en/Using_XPCOM_in_JavaScript_without_leaking)
