@@ -6,6 +6,7 @@ Welcome to the alamid wiki!
 
 ## Routing
 - [[Server-Side-Routing]]
+- [[Client-Side-Routing]]
 
 ## Server
 - [[Request]]
