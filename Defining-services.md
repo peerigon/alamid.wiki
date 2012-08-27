@@ -17,22 +17,62 @@ The module has to be exposed with ```module.exports = myServiceClass;```
 - Client: myService.client.class.js
 
 ### Function-call signature 
-#### create, update, delete, read
+#### Server
 ``` 
-create(modelInstance, callback)
-update(modelInstance, callback)
-delete(modelInstance, callback)
-read(modelInstance, callback)
+    create : function(ids, model, callback) {
+
+    },
+    read: function(ids, callback) {
+
+    },
+    readCollection : function(ids, params, callback) {
+
+    },
+    update : function(ids, model, callback) {
+
+    },
+    delete : function(ids, callback) {
+
+    }
 ```
 
-#### readCollection
-```
-readCollection(modelClass, callback)
+#### Client
+``` 
+    create : function(remoteService, ids, model, callback) {
+
+    },
+    read: function(remoteService, ids, callback) {
+
+    },
+    readCollection : function(remoteService, ids, params, callback) {
+
+    },
+    update : function(remoteService, ids, model, callback) {
+
+    },
+    delete : function(remoteService, ids, callback) {
+
+    }
 ```
 
+The remoteService can be called to contact the server-service. 
+
+```
+ read : function(remoteService, ids, callback){
+        
+        if(remoteService !== false) {
+            //forward to server-service!
+            remoteService(ids, callback);
+        }
+        else{
+            //do client only handling
+            callback({ status : "false", message : "No client handler defined and remote was disabled"});
+        }
+    }
+```
 ### Callback signature 
 ```
-callback({ "status" : "success", "errorMessage" : "myError"), "data" : { "name" : "pumuckl" }})
+callback({ "status" : "success", "errorMessage" : "myError"), "data" : { "id" : 1, "ids" : { "parentObject" : 2 }, name" : "pumuckl" }})
 ```
 
 - **status** : success/fail/error (optional)
@@ -40,53 +80,84 @@ callback({ "status" : "success", "errorMessage" : "myError"), "data" : { "name" 
 - **data** : Object (optional)
 
 ```javascript
-function read(model, callback) {
-   readModelFromDb(model.get("id"), function(status, dbModelData) {
+
+//blogPostService.server.class.js
+
+read : function(ids, callback) {
+   readModelFromDb(ids.blogPost, function(status, dbModelData) {
        callback({ status : status, data : dbModelData });
    });
 }
 ```
 
-### ServiceA.server.class.js
+### BlogPostService.server.class.js
 ```javascript
-"use strict"; // run code in ES5 strict mode
+"use strict";
 
-var Class = require("nodeclass").Class;
+var memStorage = require("./memStorage.js");
 
-var ServiceA = new Class({
+var Service = require("alamid").Service;
 
-    "init" : function () {
+var BlogPostService = Service.define({
+
+    init : function () {
+        //nothing to do here
     },
-    "create" : function(model, callback) {
-        callback();
-    },
-    "read" : function(model, callback) {
-        //example: read your data from database
-        db.getDataByID("ServiceA", model.get("id"), function(dataFromDb) {
-            callback({ "status" : "success", "data" : dataFromDb });
+    create : function(ids, model, callback) {
+
+        //validate first
+        model.validate(function(result) {
+
+            if(result === false) {
+                callback({
+                    status : "fail",
+                    message : "validation failed"
+                });
+
+                return;
+            }
+
+            //create new entry
+            var newModel = memStorage.addModel("blogpost", model.toObject());
+
+            callback({
+                status : "success",
+                data : newModel
+            });
         });
     },
-    "readCollection" : function(model, callback) {
-        //example: read a full collection based on query-data
-        db.getDataByQuery("ServiceA", model.get(), function(status, dataFromDb) {
-            callback({ "status" : status, "data" : dataFromDb });
+    read: function(ids, callback) {
+
+        var model = memStorage.getModel(ids.blogpost, "blogpost");
+
+        if(model === null) {
+            callback({
+                status : "error",
+                message : "Model not found"
+            });
+            return;
+        }
+
+        callback({
+            status : "success",
+            data : model
         });
     },
-    "update" : function(model, callback) {
-        //example: update your data from database
-        db.updateData("ServiceA", model.get(), function(status) {
-            callback({ "status" : status);
+    readCollection : function(ids, params, callback) {
+        callback({ status : "error", message : "Not implemented" });
+    },
+    update : function(ids, model, callback) {
+        callback({
+            status : "success",
+            data : memStorage.updateModel(ids.blogpost,"blogpost", model.toObject())
         });
     },
-    "delete" : function(model, req, res, callback) {
-        //example: delete your data from database
-        db.deleteData("ServiceA", model.get("id"), function(status) {
-            callback({ "status" : status);
-        });
+    delete : function(ids, callback) {
+        callback({ status : "error", message : "Not implemented" });
     }
 });
 
-module.exports = ServiceA;
+module.exports = BlogPostService;
 ```
 
 ## Folder Structure
