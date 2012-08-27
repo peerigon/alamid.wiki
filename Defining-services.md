@@ -72,11 +72,29 @@ The remoteService can be called to contact the server-service.
 ```
 ### Callback signature 
 ```
-callback({ "status" : "success", "errorMessage" : "myError"), "data" : { "id" : 1, "ids" : { "parentObject" : 2 }, name" : "pumuckl" }})
+callback({ 
+     "status" : "success", 
+     "data" : { 
+        "id" : 1, 
+        "ids" : { 
+            "parentObject" : 2 
+        }, 
+        name" : "pumuckl" 
+     }
+});
+
+//or with error 
+callback(new Error("Something's wrong?!");
+
+//or this way
+callback({
+   status : "error",
+   message : "crazy errorz"
+});
 ```
 
 - **status** : success/fail/error (optional)
-- **errorMessage** : String (optional)
+- **message** : String (optional)
 - **data** : Object (optional)
 
 ```javascript
