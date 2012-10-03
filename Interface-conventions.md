@@ -12,11 +12,9 @@ Please note also the [[Coding Rules]].
 - If you want to inform the user *before* something has happened the event should be prefixed with "before" like `beforeAppend`
 - In case you're emitting a before-event think about to make it abort-able by calling `preventDefault()` on the event object
 
-### Parameters
-- Every event listener should be called with an event object
-- The event object has *at least* the `target`-property and a `preventDefault()`-method. The `target` provides a reference to the emitting class. The `preventDefault()`-method cancels the current operation (if it's an `before`-event) and prevents calling of the remaining listeners.
-- The event object should be annotated with the `@event` and `@typedef` [keyword](https://developers.google.com/closure/compiler/docs/js-for-compiler). See the [App.class](https://github.com/peerigon/alamid/blob/master/lib/client/App.class.js) for an example. This gives useful hints for developers in some IDEs (it's getting better)
-- All listeners should share the same instance of the event object
+### Annoations
+- Every emitted event should be annotated with [@event](http://code.google.com/p/jsdoc-toolkit/wiki/TagEvent)
+- If the event object has non-standard properties they should be annotated with [@typedef](https://developers.google.com/closure/compiler/docs/js-for-compiler). See the [App.class](https://github.com/peerigon/alamid/blob/master/lib/client/App.class.js) for an example. This gives useful hints for developers in some IDEs (it's getting better)
 
 ## Errors
 - There are no special error types for alamid. We utilize the JavaScript's default [error constructors](https://developer.mozilla.org/en-US/docs/JavaScript/Reference)
