@@ -12,7 +12,7 @@ Please note also the [[Coding Rules]].
 - If you want to inform the user *before* something has happened the event should be prefixed with "before" like `beforeAppend`
 - In case you're emitting a before-event think about to make it abort-able by calling `preventDefault()` on the event object
 
-### Annoations
+### Annotations
 - Every emitted event should be annotated with [@event](http://code.google.com/p/jsdoc-toolkit/wiki/TagEvent)
 - If the event object has non-standard properties they should be annotated with [@typedef](https://developers.google.com/closure/compiler/docs/js-for-compiler). See the [App.class](https://github.com/peerigon/alamid/blob/master/lib/client/App.class.js) for an example. This gives useful hints for developers in some IDEs (it's getting better)
 
