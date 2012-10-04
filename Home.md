@@ -27,6 +27,9 @@ Welcome to the alamid wiki!
 ### Validators
 - [[Valdidators]]
 
-## For developers
+## For contributers
 - [[Coding-Rules]]
 - [[Interface conventions]]
+
+## About
+- [[3rd party components in use]]
