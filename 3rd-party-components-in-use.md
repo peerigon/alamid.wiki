@@ -1,3 +1,3 @@
-Here is a list of all 3rd party components that we use. **Please Note:** We don't have to list the whole dependency tree here. This list only contains components that *we* selected to use.
+Here is a list of all 3rd party components that we use. **Please Note:** Don't list modules loaded via NPM here. Here's the place for software that *we* ship with alamid.
 
-- [Underscore.js](http://documentcloud.github.com/underscore/) - Underscore is a utility-belt library for JavaScript that provides a lot of the functional programming support that you would expect in Prototype.js (or Ruby), but without extending any of the built-in JavaScript objects.
+- [jQuery](http://jquery.com/) - jQuery is a fast and concise JavaScript Library that simplifies HTML document traversing, event handling, animating, and Ajax interactions for rapid web development.
