@@ -1,3 +1,3 @@
 Here is a list of all 3rd party components that we use. **Please Note:** We don't have to list the whole dependency tree here. This list only contains components that *we* selected to use.
 
-- [underscore.js](http://documentcloud.github.com/underscore/) - Underscore is a utility-belt library for JavaScript that provides a lot of the functional programming support that you would expect in Prototype.js (or Ruby), but without extending any of the built-in JavaScript objects.
+- [Underscore.js](http://documentcloud.github.com/underscore/) - Underscore is a utility-belt library for JavaScript that provides a lot of the functional programming support that you would expect in Prototype.js (or Ruby), but without extending any of the built-in JavaScript objects.
