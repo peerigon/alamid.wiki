@@ -10,7 +10,7 @@ We use the [jSend-Specification](http://labs.omniti.com/labs/jsend) for our JSON
 To leverage HTTP-status-codes as well, we derive the status-code automatically from the **status** of your response:
 
 * error -> 500
-* fail -> 500
+* fail -> 400
 * success -> 200
 
 But you can always set custom HTTP-status-codes for your response if you want to overwrite the automatically derived status-codes with ```response.setStatusCode(418);```  
@@ -41,7 +41,7 @@ response.setStatus("fail");
 {
     "status" : "fail"
 }
-//derived Status-Code: 500 Internal Server Error
+//derived Status-Code: 400 Bad Request
 ```
 
 **Successful request**
