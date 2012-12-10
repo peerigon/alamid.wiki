@@ -24,9 +24,6 @@ Welcome to the alamid wiki!
 ### Services 
 - [[Defining Services]]
 
-### Validators
-- [[Valdidators]]
-
 ## For contributers
 - [[Coding-Rules]]
 - [[Interface conventions]]
