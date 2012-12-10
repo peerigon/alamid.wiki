@@ -22,15 +22,15 @@ exports.secret = sessionSecret;
 ```
 
 ### Usage
-The session-data will be appended to every **alamid-Request-obj** and can be accessed via ```req.getSession();```. All your changes of the session-object will be saved automatically. 
+The session-data will be appended to every **alamid-Request-Object** and can be accessed via ```req.getSession();```. All your changes of the session-object will be saved automatically. 
 
-**Example: Service using sessions**
+Session are only available in middleware, because services have to be autonomically and can't rely on request specific data. If you want your services to handle things differently depending on session data, simply prepare your data via a middleware and your modified data will be available to the service. 
+
+**Example: Middleware using sessions**
  
 ```javascript
-"use strict";
 
-var sessionService = {
-    readCollection : function(model, req, res, callback) {
+function sessionDemoMiddleware(req, res, next) {
 
         var sess = req.getSession();
 
@@ -39,11 +39,10 @@ var sessionService = {
         }
 
         sess.counter++;
-        callback({ "status": "success", data : { "sessionCount" : sess.counter }});
+        res.end({ "status": "success", data : { "sessionCount" : sess.counter }});
     }
 };
 
-module.exports = sessionService;
 ```
 
 ## Notes
