@@ -100,6 +100,7 @@ var ExampleClass = new Class({
 ## Naming
 * Use proper and readable names
 * All names are fully camel case, don't use underscores
+* This also applies to **abbreviations** like url, id, e.g. `setUrl()`, `getId()`
 * Properties, variables and module names start with a lowercase letter
 * Class names with an uppercase letter
 * This also applies to file names
