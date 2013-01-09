@@ -15,7 +15,7 @@ Please note also the [[Coding Rules]].
 
 ## Events
 ### Names
-- All event names are in present tense (~~appended~~ `append`, ~~destroyed~~ `destroy`)
+- All event names are in present tense ( ~~appended~~ `append`, ~~destroyed~~ `destroy`)
 - Event names in camel case
 - Events are fired *after* a particular state has been reached
 - If you want to inform the user *before* something has happened the event should be prefixed with "before" like `beforeAppend`
