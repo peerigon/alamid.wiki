@@ -1,8 +1,17 @@
-Here are some conventions to unify the *public interfaces* of alamid. This way we want to make alamid's behavior predictable and more logical to the user. The term "public interface" includes everything that is useable and visible to the user. 
+Here are some conventions to unify the *public interfaces* of alamid. This way we want to make alamid's behavior predictable and more logical to the user. The term "public interface" includes everything that is useable and visible to the developer. 
 
 **If you want to contribute to alamid please adhere these conventions as much as possible.**
 
 Please note also the [[Coding Rules]].
+
+## Property naming
+- Full camelcase (no setURL)
+
+## Public and Private Properties
+- Private props with one underscore
+- Setters and getters for private props
+- Use external helper functions where possible to make classes smaller
+- The first argument of a callback is reserved for an error
 
 ## Events
 ### Names
