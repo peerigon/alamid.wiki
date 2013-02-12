@@ -11,7 +11,11 @@ Please note also the [[Coding Rules]].
 - Private props with one underscore
 - Setters and getters for private props
 - Use external helper functions where possible to make classes smaller
+- Don't make private methods part of the class to avoid function name collisions
+
+## Callbacks
 - The first argument of a callback is reserved for an error
+- If there was no error, it should be `null` (not undefined)
 
 ## Events
 ### Names
