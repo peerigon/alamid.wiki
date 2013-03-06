@@ -24,18 +24,12 @@ var MyEvent;
 var ExampleClass = new Class({
 
     /**
-     * @event
-     * @name ExampleClass#myEvent
-     * @param {MyEvent} myEvent
-     */
-
-    /**
      * @param {!Array<String>} param1 description for param1
      * @param {!Object<String, Number>} param2 description for param2
      * @param {Number=3} param3 description for param3
      * @constructor
      */
-    init: function (param1, param2, param3) {
+    constructor: function (param1, param2, param3) {
 
     },
 
@@ -43,16 +37,14 @@ var ExampleClass = new Class({
      * @private
      * @type {!Boolean}
      */
-    __someVar: true,
+    _someVar: true,
 
     /**
      * Description for someFunction
      * 
-     * @protected
-     * @throws {TypeError} when someVar is true
      * @return {Array} an array with some values
      */
-    _someFunction: function () {
+    someFunction: function () {
          var i,
             someText = "hello",
             someArray = [],
@@ -62,7 +54,7 @@ var ExampleClass = new Class({
             },
             key;
 
-        if (this.__someVar) {
+        if (this._someVar) {
             throw new TypeError("Eeeeh someVare ise true");
         }
 
@@ -131,7 +123,6 @@ var ExampleClass = new Class({
      * @param {MyClass|String} param1 param1 can be typeof MyClass or string
      * @param {!Object<String, Number>} param2 param2 must be an object with numbers and cannot be null
      * @param {Number=2} param3 param3 will be 2 by default
-     * @throws {Error} When something goes wrong
      * @return {Boolean}
      */
      function someFunction () { ... }
