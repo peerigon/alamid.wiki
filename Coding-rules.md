@@ -135,22 +135,6 @@ You can also declare more complex types like this:
      var mySpecialType; // should be an object with the keys myArray, myFunction, someNumber
 ```
 
-Events that a class may fire are annotated like [this](http://code.google.com/p/jsdoc-toolkit/wiki/TagEvent):
-
-```javascript
-     function MyClass() {
-          
-        /**
-         * @event
-         * @name MyClass#myEvent
-         * @param {Boolean} someBooleanVar
-         * @param {Array} someArr
-         */
-         
-         ...
-     }
-```
-
 ## Whitespaces
 * We do not use tabs. Please configure your IDE to expand tabs to spaces
 * Indention is 4 spaces
