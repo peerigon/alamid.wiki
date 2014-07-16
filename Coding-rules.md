@@ -5,7 +5,7 @@
 ## General
 All JavaScript-Code has to pass [JS Hint](http://jshint.com/) without warnings. There are plugins available for many common IDEs. If there is only a [JS Lint](http://jslint.com/) plugin, you can use this. If your code passes JS Lint, it will pass JS Hint as well.
 
-This guide is adjusted to the [Google JavaScript Styleguide](http://google-styleguide.googlecode.com/svn/trunk/javascriptguide.xml) which suits well to the [Google Closure Compiler](https://developers.google.com/closure/compiler/). Use the style guide as reference if this document doesn't explain your question.
+This guide is adjusted to the [Google JavaScript Styleguide](http://google-styleguide.googlecode.com/svn/trunk/javascriptguide.xml) which suits well to the [Google Closure Compiler](https://developers.google.com/closure/compiler/). Use Google's styleguide if this document doesn't explain your question.
 
 ## Example
 
@@ -24,8 +24,8 @@ var MyEvent;
 var ExampleClass = new Class({
 
     /**
-     * @param {!Array<String>} param1 description for param1
-     * @param {!Object<String, Number>} param2 description for param2
+     * @param {Array<String>} param1 description for param1
+     * @param {Object<String, Number>} param2 description for param2
      * @param {Number=3} param3 description for param3
      * @constructor
      */
@@ -35,7 +35,7 @@ var ExampleClass = new Class({
 
     /**
      * @private
-     * @type {!Boolean}
+     * @type {Boolean}
      */
     _someVar: true,
 
@@ -45,14 +45,13 @@ var ExampleClass = new Class({
      * @return {Array} an array with some values
      */
     someFunction: function () {
-         var i,
-            someText = "hello",
-            someArray = [],
-            someObj = {
-                keyA: "a",
-                keyB: "b"
-            },
-            key;
+        var someText = "hello";
+        var someArray = [];
+        var someObj = {
+            keyA: "a",
+            keyB: "b"
+        };
+        var i, key;
 
         if (this._someVar) {
             throw new TypeError("Eeeeh someVare ise true");
@@ -121,7 +120,7 @@ var ExampleClass = new Class({
      * Description for someFunction
      *
      * @param {MyClass|String} param1 param1 can be typeof MyClass or string
-     * @param {!Object<String, Number>} param2 param2 must be an object with numbers and cannot be null
+     * @param {Object<String, Number>} param2 param2 must be an object with numbers and cannot be null
      * @param {Number=2} param3 param3 will be 2 by default
      * @return {Boolean}
      */
@@ -175,16 +174,20 @@ You can also declare more complex types like this:
 ```
 
 ## Variables
-* All declarations are preceded by one single `var` keyword, separated by commas
+* All variables are declared at the beginning of the scope
+* Every variable gets its own `var` keyword
+* Except: Uninitialized variables may be preceded by single `var` keyword in one line
 
 ```javascript
-var a,
-    b,
-    c,
-    d;
+// variables with initialization
+var a = 1;
+var b = 2;
+var c = 3;
+
+// uninitialized variables
+var d, e, f;
 ```
 
-* All variables are declared at the beginning of the scope
 * After this block of declarations we put a new line
 * Especially don't do [conditional declarations](http://kangax.github.com/nfe/#function-statements) (within an `if`-expression)
 
@@ -296,8 +299,6 @@ var a,
         }
     }
 ```
-
-- Utilize [underscore](http://documentcloud.github.com/underscore/) for loops where applicable 
 
 ## Errors
 - Throwing errors is reserved for situations where the execution can't be continued. Don't use errors for non-error situations that can easily be solved.
