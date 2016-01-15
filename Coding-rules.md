@@ -84,6 +84,9 @@ var ExampleClass = new Class({
 ## Strict mode
 * We use [**Strict Mode**](https://developer.mozilla.org/en/JavaScript/Strict_mode). Just set `"use strict";` at the first line of your template for JavaScript-Files
 
+## Line length
+* Prefer 80 columns, but don't waste your time re-working code just to fit within it. There, 120 is acceptable too. Don't try to shoehorn code that shouldn't be broken up (like long strings) onto multiple lines. Let them be.
+
 ## Modules
 * We use a node.js-like module system (also in the browser)
 * Modules should not be longer than 500 lines
